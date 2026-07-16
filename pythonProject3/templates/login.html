@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>后台登录</title>
+</head>
+<body>
+    <h2>后台管理系统登录</h2>
+        <!-- 动态提示，只有后端传msg才显示 -->
+    {% if msg %}
+        <p style="color: red; font-size: 14px;">{{ msg }}</p>
+    {% endif %}
+
+    <form action="/login" method="post">
+        <div>
+            用户名：
+            <input type="text" name="username" placeholder="请输入用户名">
+            <br><br>
+        </div>
+        <div>
+            密&nbsp;&nbsp;&nbsp;码：
+            <input type="password" name="password" placeholder="请输入密码">
+            <br><br>
+        </div>
+        <div>
+            <button type="submit">登录</button>
+        </div>
+    </form>
+</body>
+</html>

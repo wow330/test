@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>图书管理后台</title>
+</head>
+<body>
+    <h2>图书管理列表</h2>
+    <a href="/logout">退出登录</a>
+    {% if tip %}
+        <p style="color:blue">{{ tip }}</p>
+    {% endif %}
+
+    <h3>新增图书</h3>
+    <form action="/book/add" method="post">
+        图书名称：<input name="book_name"><br>
+        作者：<input name="author"><br>
+        状态：
+        <select name="status">
+            <option>可借阅</option>
+            <option>已借出</option>
+        </select>
+        <input type="submit" value="添加图书">
+    </form>
+
+    <hr>
+    <h3>全部图书</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>书名</th>
+            <th>作者</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.status }}</td>
+            <td>
+                <form action="/book/del" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="{{ book.id }}">
+                    <input type="submit" value="删除">
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>用户管理</title>
+</head>
+
+<body>
+  <h2>用户管理列表</h2>
+  <a href="/logout">退出登录</a>
+  <hr>
+
+  <h4>新增用户</h4>
+  用户名：<input id="add_username"><br>
+  密码：<input id="add_password"><br>
+  角色：<input id="add_role"><br>
+  <button onclick="addUser()">添加</button>
+
+  <hr>
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>用户名</th>
+      <th>密码</th>
+      <th>角色</th>
+      <th>操作</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.password }}</td>
+      <td>{{ u.role }}</td>
+      <td><button onclick="deleteUser({{ u.id }})">删除</button></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <script>
+    function addUser() {
+      let username = document.getElementById('add_username').value;
+      let password = document.getElementById('add_password').value;
+      let role = document.getElementById('add_role').value;
+      fetch('/user/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `username=${username}&password=${password}&role=${role}`
+      }).then(res => res.json())
+        .then(data => {
+          alert(data.msg);
+          location.reload();
+        })
+    }
+
+    function deleteUser(id) {
+      if (!confirm('确定删除？')) return;
+      fetch('/user/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `id=${id}`
+      }).then(res => res.json())
+        .then(data => {
+          alert(data.msg);
+          location.reload();
+        })
+    }
+  </script>
+</body>
+
+</html>
